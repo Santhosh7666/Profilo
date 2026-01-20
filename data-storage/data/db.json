@@ -1,0 +1,34 @@
+{
+  "users": [
+    {
+      "id": "e346e188-ebab-4125-90e0-c9752335053c",
+      "email": "nesharajans@gmail.com",
+      "name": "Nesharajan S",
+      "passwordHash": "$2a$10$vgEb3lR/9SH6ZEJMEHwz0uYvwqGUkiRJasBg6/4dYGndbVAvxuZ4q",
+      "createdAt": 1762144647165,
+      "bio": {}
+    },
+    {
+      "id": "4a1bbcac-0f7f-4a23-baf6-21b01f7b9cb5",
+      "email": "santhoshganesan87@gmail.com",
+      "name": "sk",
+      "passwordHash": "$2a$10$0wIwzg3bW00gCg2xm2jtze1X0DEY0pkGub12DSoBDB8yhb20nlPq2",
+      "createdAt": 1762153877415,
+      "bio": {}
+    }
+  ],
+  "documents": {
+    "e346e188-ebab-4125-90e0-c9752335053c": [
+      {
+        "id": "4835f433-bb83-4fad-8f5e-0ff9681b176e",
+        "name": "Screenshot 2025-09-12 075247.png",
+        "type": "image",
+        "category": "others",
+        "mime": "image/png",
+        "path": "D:\\profilo\\data-storage\\uploads\\e346e188-ebab-4125-90e0-c9752335053c\\1d5fbb34-c9ac-45bb-97f2-37c6a8341e76.png",
+        "size": 265192,
+        "createdAt": 1762144943934
+      }
+    ]
+  }
+}

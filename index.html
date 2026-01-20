@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profilo</title>
+    <!-- Google Fonts for a modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Link to your external CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Preloader/Spinner -->
+    <div id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- SECTION 1: LOGIN PAGE (Visible by default) -->
+    <section id="login-page">
+        <div class="login-box">
+            <div class="logo">P</div>
+            <h1>Welcome to Profilo</h1>
+            <p>Your Personal Student Locker</p>
+            <form id="login-form">
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="email" placeholder="Email"  required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="Password"  required>
+                    <i class="fas fa-eye toggle-password" id="toggle-password" title="Show/Hide Password"></i>
+                </div>
+                <div id="password-feedback" class="password-feedback hidden"></div>
+                <div class="input-group hidden" id="name-row">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="name" placeholder="Full Name (for registration)">
+                </div>
+                <button type="submit" class="login-button" id="auth-submit">Login</button>
+                <p style="color: var(--text-secondary); margin-top: 12px;">
+                    <a href="#" id="toggle-register" style="color: var(--primary-color); text-decoration: none;">New here? Create an account</a>
+                </p>
+            </form>
+        </div>
+    </section>
+
+    <!-- SECTION 2: DASHBOARD (Hidden by default) -->
+    <main id="dashboard-page" class="hidden">
+
+        <!-- Left Side Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">P</div>
+                <h2>Profilo</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-link active" data-page="home"><i class="fas fa-home-alt"></i> <span>Home</span></a>
+                <a href="#" class="nav-link" data-page="marksheet"><i class="fas fa-file-invoice"></i> <span>Marksheets</span></a>
+                <a href="#" class="nav-link" data-page="personal"><i class="fas fa-id-card"></i> <span>Personal Docs</span></a>
+                <a href="#" class="nav-link" data-page="bio"><i class="fas fa-user-edit"></i> <span>Bio</span></a>
+                <a href="#" class="nav-link" data-page="others"><i class="fas fa-box-archive"></i> <span>Others</span></a>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="logout-button"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </aside>
+
+        <!-- Right Side Content -->
+        <section class="main-content">
+             <header class="main-header">
+                <h1 id="header-title">Dashboard</h1>
+                <div class="user-profile">
+                    <span id="welcome-name">Welcome</span>
+                </div>
+            </header>
+
+            <!-- Home Content -->
+            <div id="home-content" class="page-content">
+                <div class="home-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-file-invoice icon-bg"></i>
+                        <div class="stat-info">
+                            <h2 data-target="3">0</h2>
+                            <p>Marksheets</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-id-card icon-bg"></i>
+                        <div class="stat-info">
+                           <h2 data-target="5">0</h2>
+                           <p>Personal Docs</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                       <i class="fas fa-box-archive icon-bg"></i>
+                       <div class="stat-info">
+                           <h2 data-target="2">0</h2>
+                           <p>Other Files</p>
+                        </div>
+                    </div>
+                </div>
+                 <div class="quick-actions">
+                    <h3>Quick Actions</h3>
+                    <div class="action-buttons">
+                        <button class="action-btn" data-page="marksheet"><i class="fas fa-plus"></i> Add Marksheet</button>
+                        <button class="action-btn" data-page="personal"><i class="fas fa-plus"></i> Add Personal Doc</button>
+                        <button class="action-btn" data-page="bio"><i class="fas fa-user-edit"></i> Update Bio</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Marksheet Content -->
+            <div id="marksheet-content" class="page-content hidden">
+                <div class="upload-box">
+                    <h3><i class="fas fa-upload"></i> Upload New Marksheet</h3>
+                    <p>Drag and drop files here or click to browse.</p>
+                    <input type="file" id="marksheet-upload" class="file-input" multiple/>
+                    <label for="marksheet-upload" class="upload-label">Browse Files</label>
+                </div>
+                <div class="document-grid" id="marksheet-grid"></div>
+            </div>
+
+            <!-- Personal Docs Content -->
+            <div id="personal-content" class="page-content hidden">
+                 <div class="upload-box">
+                    <h3><i class="fas fa-upload"></i> Upload New Personal Document</h3>
+                    <p>Drag and drop files here or click to browse.</p>
+                    <input type="file" id="personal-upload" class="file-input" multiple/>
+                    <label for="personal-upload" class="upload-label">Browse Files</label>
+                </div>
+                 <div class="document-grid" id="personal-grid"></div>
+            </div>
+
+            <!-- Bio Content -->
+            <div id="bio-content" class="page-content hidden">
+                <div class="bio-form">
+                    <div class="form-row">
+                        <div class="form-group"><label>Full Name</label><input type="text" id="bio-fullname" value=""></div>
+                        <div class="form-group"><label>Date of Birth</label><input type="date" id="bio-dob" value=""></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Phone Number</label><input type="tel" id="bio-phone" value=""></div>
+                        <div class="form-group"><label>Email</label><input type="email" id="bio-email" value="" readonly></div>
+                    </div>
+                    <div class="form-group"><label>Address</label><textarea rows="3" id="bio-address"></textarea></div>
+                    <div class="form-group"><label>Skills (comma separated)</label><input type="text" id="bio-skills" value=""></div>
+                    <button class="save-button" id="bio-save"><i class="fas fa-save"></i> Save Changes</button>
+                </div>
+            </div>
+            
+            <!-- Others Content -->
+            <div id="others-content" class="page-content hidden">
+                <div class="upload-box">
+                    <h3><i class="fas fa-upload"></i> Upload Other Document</h3>
+                    <p>Drag and drop files here or click to browse.</p>
+                    <input type="file" id="others-upload" class="file-input" multiple/>
+                    <label for="others-upload" class="upload-label">Browse Files</label>
+                </div>
+                <div class="document-grid" id="others-grid"></div>
+            </div>
+
+        </section>
+    </main>
+    
+    <!-- Document Viewer Modal -->
+    <div id="doc-viewer-modal" class="modal-container hidden">
+        <div class="modal-content">
+            <button class="close-modal-btn">&times;</button>
+            <h3 id="modal-title">Document Preview</h3>
+            <div id="modal-body">
+                <!-- Preview content will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirm-modal" class="modal-container hidden">
+        <div class="modal-content confirm-modal-content">
+            <h3 id="confirm-title">Confirm Action</h3>
+            <p id="confirm-message">Are you sure you want to proceed?</p>
+            <div class="confirm-buttons">
+                <button id="confirm-yes" class="confirm-btn confirm-btn-danger">Yes, Delete</button>
+                <button id="confirm-no" class="confirm-btn confirm-btn-cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+    <!-- Toasts -->
+    <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
+
